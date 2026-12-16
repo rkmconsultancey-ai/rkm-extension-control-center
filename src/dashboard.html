@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>RKM Extension Control Center â€” v1.3.5</title>
+  <title>RKM Extension Control Center â€” v1.4.0</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
     header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
@@ -14,6 +14,8 @@
     button { cursor: pointer; background: #0284c7; border-color: #0284c7; font-weight: 600; }
     button:hover { background: #0369a1; }
     button.secondary { background: #334155; border-color: #475569; }
+    button.success { background: #065f46; border-color: #10b981; }
+    button.success:hover { background: #047857; }
     button.warn { background: #b45309; border-color: #d97706; }
     button.danger { background: #991b1b; border-color: #dc2626; padding: 4px 8px; font-size: 0.75rem; }
     .domain-chip { display: inline-flex; align-items: center; gap: 6px; background: #0f172a; border: 1px solid #475569; border-radius: 999px; padding: 4px 10px; font-size: 0.8rem; }
@@ -41,10 +43,11 @@
 <body>
   <header>
     <div>
-      <h1>RKM Extension Control Center <span style="font-size:0.8rem;color:#94a3b8;">v1.3.5</span></h1>
-      <div style="font-size:0.85rem;color:#94a3b8;">Custom Domain Policy Engine & Extension Governance</div>
+      <h1>RKM Extension Control Center <span style="font-size:0.8rem;color:#94a3b8;">v1.4.0</span></h1>
+      <div style="font-size:0.85rem;color:#94a3b8;">Custom Domain Policy Engine, Extension Governance & CSV Audit Export</div>
     </div>
     <div class="row">
+      <button id="exportCsvBtn" class="success">Export Audit CSV</button>
       <button id="profDev">Dev Mode</button>
       <button id="profLockdown" class="warn">Strict Lockdown</button>
       <button id="profRestore" class="secondary">Restore All</button>
@@ -70,16 +73,6 @@
   <div class="row" style="margin-bottom: 16px;">
     <input type="text" id="searchInput" style="flex:1;min-width:240px;" placeholder="Filter extensions by name, ID, or host domain...">
     <select id="riskFilter">
-      <option value="ALL">All Access Tiers</option>
-      <option value="HIGH">All Sites (&lt;all_urls&gt;)</option>
-      <option value="MED">Domain-Specific</option>
-      <option value="LOW">Sandboxed (No Site Access)</option>
-    </select>
-  </div>
-
-  <div class="stats" id="statsBar">Loading extensions...</div>
-  <div class="grid" id="extGrid"></div>
-
-  <script src="dashboard.js"></script>
-</body>
-</html>
+      <option value="ALL"'½©bt[XØÙ\ÜÈY\œÏÛÜ[Û‚ˆÜ[Ûˆ˜[YOH’QÒ[Ú]\È
+	›Ø[Ý\›É™ÝÊOÛÜ[Û‚ˆÜ[Ûˆ˜[YOH“QQ‘ÛXZ[‹TÜXÚYšXÏÛÜ[Û‚ˆÜ[Ûˆ˜[YOH“ÕÈ”Ø[™›ÞY
+›ÈÚ]HXØÙ\ÜÊOÛÜ[Û‚ˆÜÙ[XÝ‚ˆÙ]‚‚ˆ]ˆÛ\ÜÏHœÝ]ÈˆYHœÝ]Ð˜\ˆ“ØY[™È^[œÚ[ÛœË‹‹Ù]‚ˆ]ˆÛ\ÜÏH™ÜšYˆYH™^ÜšYÙ]‚‚ˆØÜš\Ü˜ÏH™\Ú›Ø\™šœÈÜØÜš\‚Ø›ÙO‚Ú[‚

@@ -7,9 +7,22 @@ Changelog
 
 Added
 
-• 3-Tier Site Watchlist pills (localhost, 192.168.0.1, google.com, tasksboard.com, hatchable.site, aboutme.com, chatgpt.com, chrome.google.com, roblox.com) showing all extensions with active or <all_urls> access on each domain.
-• One-click Workspace Profiles (Dev & Workspace Mode, Router & Hardware Lockdown, Restore All Extensions).
-• Quick links to Chrome Content Settings and All-Sites Hardware Permissions (chrome://settings/content/all).
+• One-click Export Audit CSV (rkm-extension-audit-YYYY-MM-DD.csv) exporting extension metadata, risk tier, matched custom domain policies, and host permissions.
+
+- 2026-12-16
+
+
+Added
+
+• Persistent Custom Domain Policy Manager (chrome.storage.local) supporting add, update, policy enforcement (STRICT, DEV, AUDIT), and removal of arbitrary domains and local IPs.
+• Dynamic per-domain active extension counter and one-click Chrome Site Details launcher (chrome://settings/content/siteDetails).
+
+- 2026-12-16
+
+
+Added
+
+• 3-Tier Site Watchlist pills and One-click Workspace Profiles (Dev & Workspace Mode, Router & Hardware Lockdown, Restore All Extensions).
 
 - 2026-12-16
 
@@ -17,7 +30,6 @@ Added
 Added
 
 • Site Access & Risk Scanner classifying extensions into All Sites (High), Domain-Specific, and Sandboxed.
-• Direct per-extension Site Settings launcher (chrome://extensions/?id=<ID>).
 
 - 2026-12-16
 
