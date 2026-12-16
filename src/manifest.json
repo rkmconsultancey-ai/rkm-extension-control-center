@@ -1,10 +1,8 @@
 {
   "manifest_version": 3,
   "name": "RKM Extension Control Center",
-  "version": "1.0.0",
-  "description": "v1.0.0: Basic page control popup.",
-  "permissions": ["activeTab", "scripting"],
-  "action": {
-    "default_popup": "popup.html"
-  }
+  "version": "1.1.0",
+  "description": "v1.1.0: Full-page governance dashboard to inspect and toggle all installed extensions.",
+  "permissions": ["activeTab", "scripting", "storage", "tabs", "management"],
+  "action": { "default_popup": "popup.html" }
 }

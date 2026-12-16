@@ -12,3 +12,7 @@ document.getElementById("toggleDark").addEventListener("click", async () => {
     }
   });
 });
+
+document.getElementById("openManager").addEventListener("click", () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL("dashboard.html") });
+});
