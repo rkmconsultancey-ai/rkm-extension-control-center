@@ -1,10 +1,15 @@
-# Changelog — RKM Extension Control Center
+# Changelog
 
 ## - 2026-12-16
 ### Added
-- Full-page Extension Control Center (`src/dashboard.html`, `src/dashboard.js`) using `chrome.management` API (Closes #1).
-- Proprietary IP `LICENSE` and IAS 38 capitalizable development cost ledger.
+- Site Access & Risk Scanner classifying extensions into All Sites (High), Domain-Specific, and Sandboxed.
+- Domain search filter (inspect extensions with access to localhost, google.com, roblox.com, etc.).
+- Direct per-extension Site Settings launcher (`chrome://extensions/?id=<ID>`).
 
 ## - 2026-12-16
 ### Added
-- Initial Manifest V3 `src/` architecture and page color inversion popup.
+- Full-page governance dashboard (`dashboard.html`) with live search and toggle controls.
+
+## - 2026-12-16
+### Added
+- Initial Manifest V3 extension popup control center.

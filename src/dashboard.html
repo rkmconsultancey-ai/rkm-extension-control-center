@@ -1,19 +1,54 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>RKM Extension Control Center</title>
+  <meta charset="UTF-8">
+  <title>RKM Extension Control Center — v1.2.0</title>
   <style>
-    body { font-family: sans-serif; background: #1e1e2e; color: #cdd6f4; padding: 24px; max-width: 900px; margin: auto; }
-    h2 { border-bottom: 1px solid #45475a; padding-bottom: 10px; }
-    .ext-card { display: flex; justify-content: space-between; align-items: center; background: #313244; padding: 12px 16px; border-radius: 6px; margin-bottom: 10px; }
-    button { padding: 6px 12px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
-    .on { background: #a6e3a1; color: #11111b; }
-    .off { background: #f38ba8; color: #11111b; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 20px; }
+    h1 { font-size: 1.4rem; margin: 0; color: #38bdf8; }
+    .controls { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    input, select, button { padding: 8px 12px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 0.9rem; }
+    button { cursor: pointer; background: #0284c7; border-color: #0284c7; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    button.secondary { background: #334155; border-color: #475569; }
+    .stats { display: flex; gap: 16px; margin-bottom: 20px; font-size: 0.9rem; color: #94a3b8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .title { font-weight: 700; font-size: 1rem; }
+    .badge { font-size: 0.72rem; padding: 3px 8px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
+    .risk-high { background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; }
+    .risk-med { background: #78350f; color: #fde68a; border: 1px solid #f59e0b; }
+    .risk-low { background: #064e3b; color: #a7f3d0; border: 1px solid #10b981; }
+    .meta { font-size: 0.8rem; color: #94a3b8; margin-bottom: 10px; word-break: break-all; }
+    .hosts { font-size: 0.78rem; background: #0f172a; padding: 8px; border-radius: 4px; color: #cbd5e1; margin-bottom: 12px; max-height: 70px; overflow-y: auto; }
+    .actions { display: flex; gap: 8px; }
+    .actions button { flex: 1; font-size: 0.8rem; padding: 6px 10px; }
   </style>
 </head>
 <body>
-  <h2>RKM Extension Control Center (v1.1.0)</h2>
-  <div id="ext-list">Loading installed extensions...</div>
+  <header>
+    <div>
+      <h1>RKM Extension Control Center <span style="font-size:0.8rem;color:#94a3b8;">v1.2.0</span></h1>
+      <div style="font-size:0.85rem;color:#94a3b8;">Site Access Scanner & Permission Governance</div>
+    </div>
+    <button id="openGlobalSiteSettings" class="secondary">Chrome Site Permissions</button>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Search extension or domain (e.g. localhost, roblox)...">
+    <select id="riskFilter">
+      <option value="ALL">All Access Levels</option>
+      <option value="HIGH">High Access (All Sites)</option>
+      <option value="MED">Domain-Specific Access</option>
+      <option value="LOW">Sandboxed (No Site Access)</option>
+    </select>
+  </div>
+
+  <div class="stats" id="statsBar">Loading extensions...</div>
+  <div class="grid" id="extGrid"></div>
+
   <script src="dashboard.js"></script>
 </body>
 </html>
