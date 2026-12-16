@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "RKM Extension Control Center",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Governance dashboard with custom domain policy engine, site access scanner, workspace profiles, and CSV audit export.",
   "permissions": [
     "management",
