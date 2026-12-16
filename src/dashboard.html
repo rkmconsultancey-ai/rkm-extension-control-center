@@ -2,17 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>RKM Extension Control Center — v1.2.0</title>
+  <title>RKM Extension Control Center — v1.3.0</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
-    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
     h1 { font-size: 1.4rem; margin: 0; color: #38bdf8; }
-    .controls { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-    input, select, button { padding: 8px 12px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 0.9rem; }
+    .profiles, .watchlist { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+    .section-label { font-size: 0.8rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; }
+    .controls { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    input, select, button { padding: 8px 12px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 0.88rem; }
     button { cursor: pointer; background: #0284c7; border-color: #0284c7; font-weight: 600; }
     button:hover { background: #0369a1; }
     button.secondary { background: #334155; border-color: #475569; }
-    .stats { display: flex; gap: 16px; margin-bottom: 20px; font-size: 0.9rem; color: #94a3b8; }
+    button.warn { background: #b45309; border-color: #d97706; }
+    button.pill { padding: 4px 10px; font-size: 0.78rem; border-radius: 999px; background: #1e293b; border-color: #475569; }
+    button.pill.active { background: #0284c7; border-color: #38bdf8; }
+    .stats { display: flex; gap: 16px; margin-bottom: 16px; font-size: 0.9rem; color: #94a3b8; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
     .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
@@ -30,18 +35,32 @@
 <body>
   <header>
     <div>
-      <h1>RKM Extension Control Center <span style="font-size:0.8rem;color:#94a3b8;">v1.2.0</span></h1>
-      <div style="font-size:0.85rem;color:#94a3b8;">Site Access Scanner & Permission Governance</div>
+      <h1>RKM Extension Control Center <span style="font-size:0.8rem;color:#94a3b8;">v1.3.0</span></h1>
+      <div style="font-size:0.85rem;color:#94a3b8;">3-Tier Site Governance & Workspace Profiles</div>
     </div>
-    <button id="openGlobalSiteSettings" class="secondary">Chrome Site Permissions</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button id="openSiteSettings" class="secondary">All Site Permissions</button>
+      <button id="openRecentPerms" class="secondary">Camera / Mic / Location</button>
+    </div>
   </header>
 
+  <div class="profiles">
+    <span class="section-label">Workspace Profiles:</span>
+    <button id="profDev">Dev & Workspace Mode</button>
+    <button id="profLockdown" class="warn">Router & Hardware Lockdown</button>
+    <button id="profRestore" class="secondary">Restore All Extensions</button>
+  </div>
+
+  <div class="watchlist" id="watchlistBar">
+    <span class="section-label">Site Watchlist:</span>
+  </div>
+
   <div class="controls">
-    <input type="text" id="searchInput" placeholder="Search extension or domain (e.g. localhost, roblox)...">
+    <input type="text" id="searchInput" style="flex:1;min-width:240px;" placeholder="Filter by extension name, ID, or domain...">
     <select id="riskFilter">
-      <option value="ALL">All Access Levels</option>
-      <option value="HIGH">High Access (All Sites)</option>
-      <option value="MED">Domain-Specific Access</option>
+      <option value="ALL">All Access Tiers</option>
+      <option value="HIGH">Tier 3: All Sites (&lt;all_urls&gt;)</option>
+      <option value="MED">Tier 1/2: Domain-Specific</option>
       <option value="LOW">Sandboxed (No Site Access)</option>
     </select>
   </div>
