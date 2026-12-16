@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "RKM Extension Control Center",
-  "version": "1.3.0",
-  "description": "Governance dashboard for browser extensions, 3-tier site permissions, and workspace profiles.",
+  "version": "1.3.5",
+  "description": "Governance dashboard with custom domain policy engine, site access scanner, and workspace profiles.",
   "permissions": [
     "management",
     "tabs",

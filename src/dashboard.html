@@ -2,21 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>RKM Extension Control Center — v1.3.0</title>
+  <title>RKM Extension Control Center — v1.3.5</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
     header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
     h1 { font-size: 1.4rem; margin: 0; color: #38bdf8; }
-    .profiles, .watchlist { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
-    .section-label { font-size: 0.8rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; }
-    .controls { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
-    input, select, button { padding: 8px 12px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 0.88rem; }
+    .panel { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+    .panel-title { font-size: 0.82rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input, select, button { padding: 8px 12px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 0.88rem; }
     button { cursor: pointer; background: #0284c7; border-color: #0284c7; font-weight: 600; }
     button:hover { background: #0369a1; }
     button.secondary { background: #334155; border-color: #475569; }
     button.warn { background: #b45309; border-color: #d97706; }
-    button.pill { padding: 4px 10px; font-size: 0.78rem; border-radius: 999px; background: #1e293b; border-color: #475569; }
-    button.pill.active { background: #0284c7; border-color: #38bdf8; }
+    button.danger { background: #991b1b; border-color: #dc2626; padding: 4px 8px; font-size: 0.75rem; }
+    .domain-chip { display: inline-flex; align-items: center; gap: 6px; background: #0f172a; border: 1px solid #475569; border-radius: 999px; padding: 4px 10px; font-size: 0.8rem; }
+    .domain-chip.active { border-color: #38bdf8; background: #0c4a6e; }
+    .domain-chip span.link { cursor: pointer; font-weight: 600; }
+    .policy-tag { font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+    .pol-STRICT { background: #7f1d1d; color: #fecaca; }
+    .pol-DEV { background: #064e3b; color: #a7f3d0; }
+    .pol-AUDIT { background: #1e3a8a; color: #bfdbfe; }
     .stats { display: flex; gap: 16px; margin-bottom: 16px; font-size: 0.9rem; color: #94a3b8; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -35,32 +41,38 @@
 <body>
   <header>
     <div>
-      <h1>RKM Extension Control Center <span style="font-size:0.8rem;color:#94a3b8;">v1.3.0</span></h1>
-      <div style="font-size:0.85rem;color:#94a3b8;">3-Tier Site Governance & Workspace Profiles</div>
+      <h1>RKM Extension Control Center <span style="font-size:0.8rem;color:#94a3b8;">v1.3.5</span></h1>
+      <div style="font-size:0.85rem;color:#94a3b8;">Custom Domain Policy Engine & Extension Governance</div>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button id="openSiteSettings" class="secondary">All Site Permissions</button>
-      <button id="openRecentPerms" class="secondary">Camera / Mic / Location</button>
+    <div class="row">
+      <button id="profDev">Dev Mode</button>
+      <button id="profLockdown" class="warn">Strict Lockdown</button>
+      <button id="profRestore" class="secondary">Restore All</button>
+      <button id="openSiteSettings" class="secondary">Chrome Permissions</button>
     </div>
   </header>
 
-  <div class="profiles">
-    <span class="section-label">Workspace Profiles:</span>
-    <button id="profDev">Dev & Workspace Mode</button>
-    <button id="profLockdown" class="warn">Router & Hardware Lockdown</button>
-    <button id="profRestore" class="secondary">Restore All Extensions</button>
+  <div class="panel">
+    <div class="panel-title">Custom Domain Policy Manager (Persistent)</div>
+    <div class="row" style="margin-bottom: 12px;">
+      <input type="text" id="newDomainInput" placeholder="Enter domain or IP (e.g. itax.kra.go.ke, 192.168.0.1, localhost:3000)" style="flex:1;min-width:260px;">
+      <select id="newDomainPolicy">
+        <option value="STRICT">STRICT (Lockdown Broad Extensions)</option>
+        <option value="DEV">DEV / WORKSPACE (Allow Dev Tools)</option>
+        <option value="AUDIT">MONITORED (Audit Only)</option>
+      </select>
+      <button id="addDomainBtn">+ Add Domain Rule</button>
+      <button id="clearFilterBtn" class="secondary">Show All Sites</button>
+    </div>
+    <div class="row" id="domainChipsContainer"></div>
   </div>
 
-  <div class="watchlist" id="watchlistBar">
-    <span class="section-label">Site Watchlist:</span>
-  </div>
-
-  <div class="controls">
-    <input type="text" id="searchInput" style="flex:1;min-width:240px;" placeholder="Filter by extension name, ID, or domain...">
+  <div class="row" style="margin-bottom: 16px;">
+    <input type="text" id="searchInput" style="flex:1;min-width:240px;" placeholder="Filter extensions by name, ID, or host domain...">
     <select id="riskFilter">
       <option value="ALL">All Access Tiers</option>
-      <option value="HIGH">Tier 3: All Sites (&lt;all_urls&gt;)</option>
-      <option value="MED">Tier 1/2: Domain-Specific</option>
+      <option value="HIGH">All Sites (&lt;all_urls&gt;)</option>
+      <option value="MED">Domain-Specific</option>
       <option value="LOW">Sandboxed (No Site Access)</option>
     </select>
   </div>
