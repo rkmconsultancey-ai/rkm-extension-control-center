@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RKM Extension Control Center</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>RKM Control Center</h1>
+      <span class="badge">MV3 Governance</span>
+    </div>
+    <button id="exportBtn" title="Export JSON Audit Report">Export Audit</button>
+  </header>
+
+  <section class="stats">
+    <div class="stat-box">
+      <span id="totalCount" class="stat-num">0</span>
+      <span class="stat-label">Total</span>
+    </div>
+    <div class="stat-box active">
+      <span id="enabledCount" class="stat-num">0</span>
+      <span class="stat-label">Enabled</span>
+    </div>
+    <div class="stat-box warn">
+      <span id="highRiskCount" class="stat-num">0</span>
+      <span class="stat-label">Broad Access</span>
+    </div>
+  </section>
+
+  <section class="controls">
+    <input type="text" id="searchInput" placeholder="Filter by extension name or ID..." />
+    <select id="filterSelect">
+      <option value="all">All Extensions</option>
+      <option value="enabled">Enabled Only</option>
+      <option value="disabled">Disabled Only</option>
+      <option value="risk">Broad Permissions</option>
+    </select>
+  </section>
+
+  <main id="extList" class="ext-list"></main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

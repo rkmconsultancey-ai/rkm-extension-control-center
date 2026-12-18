@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "RKM Extension Control Center",
+  "version": "0.1.0",
+  "description": "Workstation governance dashboard by RKM CONSULTANCE to audit, toggle, and export installed browser extensions.",
+  "permissions": [
+    "management",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "RKM Extension Control Center"
+  }
+}
