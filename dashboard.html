@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RKM Extension Control Center — Workstation Governance</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="RKM Logo" width="28" height="28" />
+      <div>
+        <h1>RKM Extension Control Center</h1>
+        <p class="subtitle">Workstation Governance, Permission Audit & Bulk Policy Console</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="refreshBtn" class="btn secondary">Refresh Inventory</button>
+      <button id="exportJsonBtn" class="btn primary">Export JSON Audit</button>
+      <button id="exportCsvBtn" class="btn primary">Export CSV Ledger</button>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">Total Installed</span>
+      <span id="kpiTotal" class="kpi-value">0</span>
+    </div>
+    <div class="kpi-card green">
+      <span class="kpi-label">Active / Enabled</span>
+      <span id="kpiEnabled" class="kpi-value">0</span>
+    </div>
+    <div class="kpi-card muted">
+      <span class="kpi-label">Disabled</span>
+      <span id="kpiDisabled" class="kpi-value">0</span>
+    </div>
+    <div class="kpi-card amber">
+      <span class="kpi-label">Broad Host / API Access</span>
+      <span id="kpiRisk" class="kpi-value">0</span>
+    </div>
+    <div class="kpi-card cyan">
+      <span class="kpi-label">Unpacked / Dev Mode</span>
+      <span id="kpiDev" class="kpi-value">0</span>
+    </div>
+  </section>
+
+  <section class="preset-bar">
+    <div class="preset-save">
+      <input type="text" id="presetNameInput" placeholder="New profile name (e.g., IFRS Audit, Dev Mode)..." />
+      <button id="savePresetBtn" class="btn primary">Save Current State as Profile</button>
+    </div>
+    <div id="presetList" class="preset-list"></div>
+  </section>
+
+  <section class="toolbar">
+    <div class="filters">
+      <input type="text" id="searchBox" placeholder="Search by name, ID, permission, or host..." />
+      <select id="statusFilter">
+        <option value="all">All Statuses</option>
+        <option value="enabled">Enabled Only</option>
+        <option value="disabled">Disabled Only</option>
+        <option value="risk">Broad Access / High Risk</option>
+        <option value="dev">Unpacked / Dev Only</option>
+      </select>
+    </div>
+
+    <div class="bulk-actions">
+      <span id="selectedCounter" class="selected-label">0 selected</span>
+      <button id="bulkEnableBtn" class="btn success" disabled>Enable Selected</button>
+      <button id="bulkDisableBtn" class="btn warning" disabled>Disable Selected</button>
+      <button id="disableNonRkmBtn" class="btn danger" title="Keep RKM & Dev extensions active, disable all others">
+        Focus Mode (Keep RKM/Dev Only)
+      </button>
+    </div>
+  </section>
+
+  <main class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="col-check"><input type="checkbox" id="selectAllBox" title="Select all visible" /></th>
+          <th>Extension & ID</th>
+          <th>Version & Source</th>
+          <th>Risk Level</th>
+          <th>API Permissions</th>
+          <th>Host Permissions</th>
+          <th class="col-action">State</th>
+        </tr>
+      </thead>
+      <tbody id="auditTableBody"></tbody>
+    </table>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
