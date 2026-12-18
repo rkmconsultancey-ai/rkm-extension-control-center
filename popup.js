@@ -105,3 +105,41 @@ document.addEventListener("DOMContentLoaded", loadExtensions);
 document.getElementById("openDashboardBtn")?.addEventListener("click", () => {
   chrome.tabs.create({ url: chrome.runtime.getURL("dashboard.html") });
 });
+
+const POPUP_PRESET_KEY = "rkm_governance_presets";
+
+function loadPopupPresets() {
+  const select = document.getElementById("popupPresetSelect");
+  if (!select) return;
+  chrome.storage.local.get([POPUP_PRESET_KEY], res => {
+    const presets = res[POPUP_PRESET_KEY] || {};
+    const names = Object.keys(presets).sort();
+    select.innerHTML = `<option value="">${names.length ? "Switch Governance Profile..." : "No Saved Profiles (Create in Full View)"}</option>`;
+    for (const name of names) {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = `${name} (${presets[name].length} active)`;
+      select.appendChild(opt);
+    }
+  });
+}
+
+document.getElementById("popupPresetSelect")?.addEventListener("change", e => {
+  const chosen = e.target.value;
+  if (!chosen) return;
+
+  chrome.storage.local.get([POPUP_PRESET_KEY], async res => {
+    const presets = res[POPUP_PRESET_KEY] || {};
+    const allowSet = new Set(presets[chosen] || []);
+    for (const ext of allExtensions) {
+      const shouldEnable = allowSet.has(ext.id);
+      if (ext.enabled !== shouldEnable) {
+        await new Promise(resolve => chrome.management.setEnabled(ext.id, shouldEnable, resolve));
+      }
+    }
+    e.target.value = "";
+    loadExtensions();
+  });
+});
+
+document.addEventListener("DOMContentLoaded", loadPopupPresets);
